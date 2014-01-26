@@ -17,7 +17,7 @@
 
 Name: oddjob
 Version: 0.31.5
-Release: 1%{?dist}
+Release: 3%{?dist}
 Source0: http://fedorahosted.org/released/oddjob/oddjob-%{version}.tar.gz
 Source1: http://fedorahosted.org/released/oddjob/oddjob-%{version}.tar.gz.sig
 Summary: A D-Bus service which runs odd jobs on behalf of client applications
@@ -249,6 +249,12 @@ fi
 exit 0
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.31.5-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.31.5-2
+- Mass rebuild 2013-12-27
+
 * Tue Jul 30 2013 Nalin Dahyabhai <nalin@redhat.com> 0.31.5-1
 - add man(5) pages for the configuration files that we include which get
   included by others, just to be tidy (#884552)
