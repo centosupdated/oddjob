@@ -22,9 +22,11 @@
 
 Name: oddjob
 Version: 0.34.5
-Release: 2%{?dist}
+Release: 4%{?dist}
 Source0: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz
 Source1: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz.sig
+Patch1: oddjob-home-mode-support.patch
+
 Summary: A D-Bus service which runs odd jobs on behalf of client applications
 License: BSD
 Group: System Environment/Daemons
@@ -90,6 +92,7 @@ This package contains a trivial sample oddjob service.
 
 %prep
 %setup -q
+%patch1 -p1
 
 %build
 sample_flag=
@@ -249,6 +252,14 @@ fi
 exit 0
 
 %changelog
+* Thu Oct 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-4
+- Rebuild against RHEL 8.4.0
+  Resolves: rhbz#1886433
+
+* Thu Oct 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-3
+- Support HOME_MODE from /etc/login.defs
+  Resolves: rhbz#1886433
+
 * Fri May 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-2
 - Add gating tests using idm:DL1 module stream and upstream tests
   Resolves: rhbz#1682457
