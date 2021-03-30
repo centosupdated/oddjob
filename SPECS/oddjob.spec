@@ -21,10 +21,11 @@
 %endif
 
 Name: oddjob
-Version: 0.34.5
-Release: 2%{?dist}
+Version: 0.34.7
+Release: 1%{?dist}
 Source0: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz
-Source1: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz.sig
+Source1: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz.asc
+
 Summary: A D-Bus service which runs odd jobs on behalf of client applications
 License: BSD
 Group: System Environment/Daemons
@@ -249,6 +250,20 @@ fi
 exit 0
 
 %changelog
+* Mon Dec 14 18:38:43 EET 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.7-1
+- Upstream release 0.34.7
+- Force LC_ALL=C.UTF-8 in oddjobd systemd service environment
+- Resolves: rhbz#1907481 - oddjob locale issue
+- Resolves: rhbz#1907541 - rebase oddjob to 0.34.7
+
+* Thu Oct 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-4
+- Rebuild against RHEL 8.4.0
+  Resolves: rhbz#1886433
+
+* Thu Oct 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-3
+- Support HOME_MODE from /etc/login.defs
+  Resolves: rhbz#1886433
+
 * Fri May 08 2020 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.5-2
 - Add gating tests using idm:DL1 module stream and upstream tests
   Resolves: rhbz#1682457
