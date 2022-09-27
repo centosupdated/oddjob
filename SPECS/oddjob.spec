@@ -22,9 +22,10 @@
 
 Name: oddjob
 Version: 0.34.7
-Release: 5%{?dist}
+Release: 6%{?dist}
 Source0: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz
 Source1: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz.asc
+Patch0: oddjob-cve-2020-10737-reversal-option.patch
 Summary: A D-Bus service which runs odd jobs on behalf of client applications
 License: BSD
 BuildRequires: make
@@ -88,6 +89,7 @@ This package contains a trivial sample oddjob service.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 sample_flag=
@@ -247,6 +249,10 @@ fi
 exit 0
 
 %changelog
+* Thu Aug 18 2022 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.7-6
+- Add a non-default option to revert behavior for CVE-2020-10737 fix
+- Resolved: rhbz#2119265
+
 * Mon Feb 07 2022 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.7-5
 - Fix stdin redirection in RPM scripts
   Resolves: rhbz#2041585
