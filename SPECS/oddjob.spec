@@ -22,10 +22,11 @@
 
 Name: oddjob
 Version: 0.34.7
-Release: 2%{?dist}
+Release: 3%{?dist}
 Source0: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz
 Source1: https://releases.pagure.org/oddjob/oddjob-%{version}.tar.gz.asc
 Patch0: oddjob-cve-2020-10737-reversal-option.patch
+Patch1: oddjob-override-mask-fix.patch
 
 Summary: A D-Bus service which runs odd jobs on behalf of client applications
 License: BSD
@@ -93,6 +94,7 @@ This package contains a trivial sample oddjob service.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
 
 %build
 sample_flag=
@@ -252,6 +254,10 @@ fi
 exit 0
 
 %changelog
+* Fri Dec 09 2022 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.7-3
+- Always set the home directory permissions according to HOME_MODE
+- Resolves: rhbz#2135793
+
 * Wed Aug 17 2022 Alexander Bokovoy <abokovoy@redhat.com> - 0.34.7-2
 - Add a non-default option to revert behavior for CVE-2020-10737 fix
 - Resolved: rhbz#2050079
